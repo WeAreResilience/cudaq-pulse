@@ -1498,6 +1498,13 @@ release's `## [X.Y.Z] - Unreleased`, in the pull request that makes it.
 
 ### Fixed
 
+- **A bare `round_duration(...)` in a kernel says to write
+  `pulse.round_duration(...)`.** It is not a pulse operation, so the call
+  raised `unknown pulse op: round_duration` and named nothing to write
+  instead. The error now says to write `pulse.round_duration(...)`, which
+  is not a bare name in a kernel. A misspelled operation still gets the
+  suggestion it got before (#610).
+
 - **`pulse.load(schedule="asap"/"alap")` places a program by the
   concurrency limits as `compile` does.** On a control system that declares
   `max_concurrent_drives` or `max_concurrent_readouts`, a function that
